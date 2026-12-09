@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     {children}
     <footer><div className="container grid grid-3">
       <div><Link href="/" className="footer-brand"><img src="/gtttc-logo.png" alt="Garden Town Table Tennis Club logo" width="140" height="140"/></Link><p>Lahore’s premier 24/7 indoor table tennis facility located in Garden Town.</p><a href={SITE_CONFIG.socials.instagram}>Instagram</a> · <a href={SITE_CONFIG.socials.facebook}>Facebook</a></div>
-      <div><h3 className="text-white font-bold">Explore</h3>{links.slice(0,6).map(([n,u])=><p key={u}><Link href={u}>{n}</Link></p>)}</div>
+      <div><h3 className="text-white font-bold">Explore</h3>{links.slice(0,6).map(([n,u])=><p key={u}><Link href={u}>{n}</Link></p>)}<p><Link href="/faq">FAQ</Link></p></div>
       <div><h3 className="text-white font-bold">Contact</h3><p>{SITE_CONFIG.whatsapp}</p><p>{SITE_CONFIG.email}</p><p>{SITE_CONFIG.address}</p></div>
     </div><div className="container mt-8 text-sm footer-bottom">© 2026 Garden Town Table Tennis Club. All rights reserved. · {SITE_CONFIG.parkingDisclaimer}</div></footer>
     <a className="whatsapp" href="https://wa.me/923364208861?text=Hi%20GTTTC%2C%20I%27d%20like%20to%20inquire%20about%20booking%20a%20table." aria-label="Chat on WhatsApp">WhatsApp ↗</a>
