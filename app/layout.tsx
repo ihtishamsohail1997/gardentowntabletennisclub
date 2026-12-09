@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
+import Script from 'next/script';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -14,6 +15,9 @@ const links = [['Home','/'],['Book a Table','/booking'],['Facilities','/faciliti
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const schema = {'@context':'https://schema.org','@type':['LocalBusiness','SportsActivityLocation'],name:SITE_CONFIG.name,image:SITE_CONFIG.domain+'/gtttc-logo.png',logo:SITE_CONFIG.domain+'/gtttc-logo.png',url:SITE_CONFIG.domain,telephone:SITE_CONFIG.whatsapp,email:SITE_CONFIG.email,address:{'@type':'PostalAddress',streetAddress:'39 New, Usman Block, Garden Town',addressLocality:'Lahore',addressCountry:'PK'},openingHours:'Mo-Su 00:00-23:59',priceRange:'PKR 1,000 - PKR 1,200'};
   return <html lang="en"><body>
+    {/* Google Tag Manager */}
+    <Script id="gtm-loader" strategy="afterInteractive" src="https://www.googletagmanager.com/gtm.js?id=GTM-T7DK4MNC" />
+    <Script id="gtm-datalayer" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`}</Script>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
     <header><div className="container nav">
       <Link href="/" className="brand" aria-label="Garden Town Table Tennis Club home"><img src="/logo-192.png" alt="Garden Town Table Tennis Club logo" width="58" height="58"/><span className="brand-text"><b>GTTTC</b><small>Garden Town Table Tennis Club</small></span></Link>
