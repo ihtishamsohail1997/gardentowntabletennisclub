@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Table tennis table with a glowing ball at Garden Town Table Tennis Club, Lahore">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#040c26"/><stop offset="1" stop-color="#0a2150"/></linearGradient>
+<linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7ad6"/><stop offset="1" stop-color="#0b3c85"/></linearGradient>
+<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f9bf2" stop-opacity="0"/><stop offset=".55" stop-color="#7cc8ff"/><stop offset="1" stop-color="#e11d34"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#7cc8ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ball" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd9ee"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="860" cy="170" r="260" fill="url(#glow)"/>
+<g opacity=".18" stroke="#7cc8ff"><line x1="0" y1="120" x2="1200" y2="60"/><line x1="0" y1="190" x2="1200" y2="110"/></g>
+<polygon points="170,400 1030,400 1130,570 70,570" fill="url(#tbl)" stroke="#f4f7ff" stroke-width="4"/>
+<line x1="600" y1="400" x2="600" y2="570" stroke="#f4f7ff" stroke-width="3" opacity=".8"/>
+<line x1="120" y1="485" x2="1080" y2="485" stroke="#f4f7ff" stroke-width="3" opacity=".35"/>
+<polygon points="110,470 1090,470 1086,430 114,430" fill="#e8eefc" opacity=".22"/>
+<line x1="110" y1="430" x2="1090" y2="430" stroke="#fff" stroke-width="5"/>
+<rect x="104" y="424" width="10" height="64" rx="3" fill="#0a1128" stroke="#fff" stroke-width="2"/>
+<rect x="1086" y="424" width="10" height="64" rx="3" fill="#0a1128" stroke="#fff" stroke-width="2"/>
+<rect x="150" y="570" width="18" height="60" fill="#061126"/><rect x="1032" y="570" width="18" height="60" fill="#061126"/>
+<path d="M210 330 Q520 90 930 190" fill="none" stroke="url(#sw)" stroke-width="16" stroke-linecap="round"/>
+<path d="M260 345 Q560 150 930 205" fill="none" stroke="#e11d34" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<circle cx="945" cy="195" r="62" fill="#fff" opacity=".12"/>
+<circle cx="945" cy="195" r="30" fill="url(#ball)"/>
+<text x="70" y="140" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="6" fill="#7cc8ff">GARDEN TOWN · LAHORE</text>
+<text x="70" y="232" font-family="Inter,Arial,sans-serif" font-size="84" font-weight="900" fill="#fff">24/7 Table</text>
+<text x="70" y="318" font-family="Inter,Arial,sans-serif" font-size="84" font-weight="900" fill="#fff">Tennis Club</text>
+</svg>
