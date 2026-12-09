@@ -1,0 +1,1 @@
+module.exports={siteUrl:'https://gardentowntabletennis.com',generateRobotsTxt:true,sitemapSize:7000};
