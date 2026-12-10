@@ -6,7 +6,10 @@ export const runtime = 'nodejs';
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
-  phone: z.string().trim().min(7).max(40),
+  phone: z.string().trim().min(7).max(40).refine((value) => {
+    const normalized = value.replace(/[\\s().-]/g, '');
+    return /^(03\\d{9}|\\+923\\d{9}|923\\d{9})$/.test(normalized);
+  }, 'Enter a valid Pakistani mobile number (e.g. 03XXXXXXXXX or +923XXXXXXXXX).'),
   date: z.string().min(1).max(30),
   time: z.string().min(1).max(30),
   table: z.enum(['Any', 'Table A', 'Table B']),
@@ -24,7 +27,11 @@ export async function POST(req: Request) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: 'Please check the booking details and try again.' }, { status: 400 });
+    const phoneIssue = parsed.error.issues.find((issue) => issue.path[0] === 'phone');
+    return NextResponse.json(
+      { error: phoneIssue?.message || 'Please check the booking details and try again.' },
+      { status: 400 },
+    );
   }
 
   const host = process.env.SMTP_HOST;
