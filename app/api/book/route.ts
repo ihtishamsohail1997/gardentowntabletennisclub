@@ -6,9 +6,9 @@ export const runtime = 'nodejs';
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
-  phone: z.string().trim().min(7).max(40).refine((value) => {
-    const normalized = value.replace(/[\\s().-]/g, '');
-    return /^(03\\d{9}|\\+923\\d{9}|923\\d{9})$/.test(normalized);
+  phone: z.string({ required_error: 'Enter a valid Pakistani mobile number (e.g. 03XXXXXXXXX or +923XXXXXXXXX).' }).trim().min(7, 'Enter a valid Pakistani mobile number (e.g. 03XXXXXXXXX or +923XXXXXXXXX).').max(40, 'Enter a valid Pakistani mobile number (e.g. 03XXXXXXXXX or +923XXXXXXXXX).').refine((value) => {
+    const normalized = value.replace(/[\s().-]/g, '');
+    return /^(03\d{9}|\+923\d{9}|923\d{9})$/.test(normalized);
   }, 'Enter a valid Pakistani mobile number (e.g. 03XXXXXXXXX or +923XXXXXXXXX).'),
   date: z.string().min(1).max(30),
   time: z.string().min(1).max(30),
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
         `Time: ${data.time}`,
         `Table: ${data.table}`,
         `Players: ${data.players}`,
-      ].join('\\n'),
+      ].join('\n'),
     });
 
     return NextResponse.json({ ok: true });
