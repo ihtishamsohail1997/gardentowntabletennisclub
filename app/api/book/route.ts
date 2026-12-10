@@ -1,1 +1,78 @@
-import {NextResponse} from 'next/server';import {Resend} from 'resend';import {z} from 'zod';const schema=z.object({name:z.string().min(2),phone:z.string().min(7),date:z.string().min(1),time:z.string().min(1),table:z.enum(['Any','Table A','Table B']),players:z.string()});export async function POST(req:Request){try{const data=schema.parse(await req.json());if(!process.env.RESEND_API_KEY)return NextResponse.json({error:'Email service is not configured yet. Please book through WhatsApp.'},{status:503});const resend=new Resend(process.env.RESEND_API_KEY);const result=await resend.emails.send({from:process.env.RESEND_FROM||'GTTTC Website <onboarding@resend.dev>',to:'info@gardentowntabletennis.com',subject:'Website table booking request',text:`Name: ${data.name}\nPhone: ${data.phone}\nDate: ${data.date}\nTime: ${data.time}\nTable: ${data.table}\nPlayers: ${data.players}`});if(result.error)throw new Error(result.error.message);return NextResponse.json({ok:true})}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Invalid request'},{status:400})}}
+import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
+import { z } from 'zod';
+
+export const runtime = 'nodejs';
+
+const schema = z.object({
+  name: z.string().trim().min(2).max(120),
+  phone: z.string().trim().min(7).max(40),
+  date: z.string().min(1).max(30),
+  time: z.string().min(1).max(30),
+  table: z.enum(['Any', 'Table A', 'Table B']),
+  players: z.string().min(1).max(10),
+});
+
+export async function POST(req: Request) {
+  let body: unknown;
+
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+  }
+
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Please check the booking details and try again.' }, { status: 400 });
+  }
+
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT || 465);
+  const user = process.env.SMTP_USER;
+  const password = process.env.SMTP_PASSWORD;
+  const recipient = process.env.RFQ_TO_EMAIL || 'info@gardentowntabletennis.com';
+
+  if (!host || !user || !password || ![465, 587].includes(port)) {
+    return NextResponse.json(
+      { error: 'Email notifications are not configured yet. Please book through WhatsApp.' },
+      { status: 503 },
+    );
+  }
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass: password },
+  });
+
+  const data = parsed.data;
+
+  try {
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM_EMAIL || user,
+      to: recipient,
+      replyTo: undefined,
+      subject: 'Website table booking request',
+      text: [
+        'New table booking request received from the website.',
+        '',
+        `Name: ${data.name}`,
+        `Phone: ${data.phone}`,
+        `Date: ${data.date}`,
+        `Time: ${data.time}`,
+        `Table: ${data.table}`,
+        `Players: ${data.players}`,
+      ].join('\\n'),
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error('SMTP booking email failed:', error);
+    return NextResponse.json(
+      { error: 'We could not send your request right now. Please contact us on WhatsApp.' },
+      { status: 502 },
+    );
+  }
+}
