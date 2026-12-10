@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const port = Number(process.env.SMTP_PORT || 465);
   const user = process.env.SMTP_USER;
   const password = process.env.SMTP_PASSWORD;
-  const recipient = process.env.RFQ_TO_EMAIL || 'info@gardentowntabletennis.com';
+  const recipient = process.env.RFQ_TO_EMAIL || process.env.MAIL_TO || 'info@gardentowntabletennis.com';
 
   if (!host || !user || !password || ![465, 587].includes(port)) {
     return NextResponse.json(
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
 
   try {
     await transporter.sendMail({
-      from: process.env.SMTP_FROM_EMAIL || user,
+      from: process.env.SMTP_FROM_EMAIL || process.env.MAIL_FROM || user,
       to: recipient,
       replyTo: undefined,
       subject: 'Website table booking request',
