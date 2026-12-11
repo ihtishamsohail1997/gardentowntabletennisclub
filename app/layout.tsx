@@ -19,17 +19,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <Script id="gtm-loader" strategy="afterInteractive" src="https://www.googletagmanager.com/gtm.js?id=GTM-T7DK4MNC" />
     <Script id="gtm-datalayer" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });`}</Script>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-    <header><div className="container nav">
-      <Link href="/" className="brand" aria-label="Garden Town Table Tennis Club home"><img src="/logo-192.png" alt="Garden Town Table Tennis Club logo" width="58" height="58"/><span className="brand-text"><b>GTTTC</b><small>Garden Town Table Tennis Club</small></span></Link>
-      <nav className="navlinks" aria-label="Main navigation">{links.map(([n,u])=><Link key={u} href={u}>{n}</Link>)}</nav>
-      <div className="hidden sm:flex items-center gap-3 text-xs text-slate-200" aria-label="Contact and social links">
-        <a href={`tel:${SITE_CONFIG.whatsapp.replace(/\s/g, '')}`} aria-label="Call GTTTC" className="hover:text-cyan-300">☎ Call</a>
-        <a href={`mailto:${SITE_CONFIG.email}`} aria-label="Email GTTTC" className="hover:text-cyan-300">✉ Email</a>
-        <a href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-cyan-300">Instagram ↗</a>
-        <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-cyan-300">Facebook ↗</a>
+    <header className="site-header">
+      <div className="header-top container">
+        <Link href="/" className="brand" aria-label="Garden Town Table Tennis Club home"><img src="/logo-192.png" alt="Garden Town Table Tennis Club logo" width="58" height="58"/><span className="brand-text"><b>GTTTC</b><small>Garden Town Table Tennis Club</small></span></Link>
+        <div className="header-contact" aria-label="Contact and social links">
+          <a href={`tel:${SITE_CONFIG.whatsapp.replace(/\s/g, '')}`} aria-label="Call GTTTC"><span aria-hidden="true">☎</span><span>Call <b>{SITE_CONFIG.whatsapp}</b></span></a>
+          <a href={`mailto:${SITE_CONFIG.email}`} aria-label="Email GTTTC"><span aria-hidden="true">✉</span><span>Email <b>{SITE_CONFIG.email}</b></span></a>
+          <a href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>
+          <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook ↗</a>
+        </div>
       </div>
-      <Link className="btn nav-cta" href="/booking">Book Now <span aria-hidden="true">↗</span></Link>
-    </div></header>
+      <div className="menu-ribbon">
+        <div className="container menu-ribbon-inner">
+          <nav className="navlinks" aria-label="Main navigation">{links.map(([n,u])=><Link key={u} href={u}>{n}</Link>)}</nav>
+          <Link className="btn nav-cta" href="/booking">Book Now <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
+    </header>
     {children}
     <footer><div className="container grid grid-3">
       <div><Link href="/" className="footer-brand"><img src="/gtttc-logo.png" alt="Garden Town Table Tennis Club logo" width="140" height="140"/></Link><p>Lahore’s premier 24/7 indoor table tennis facility located in Garden Town.</p><a href={SITE_CONFIG.socials.instagram}>Instagram</a> · <a href={SITE_CONFIG.socials.facebook}>Facebook</a></div>
