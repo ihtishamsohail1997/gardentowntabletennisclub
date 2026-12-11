@@ -6,12 +6,15 @@ import { SITE_CONFIG } from '@/lib/constants';
 const title = 'Lahore’s Winter Smog: Keep Moving, Play Smart and Find Your Indoor Game';
 const description = 'Winter air pollution can make outdoor exercise uncomfortable or risky for some people. Learn practical precautions and discover indoor table tennis at GTTTC.';
 const canonical = `${SITE_CONFIG.domain}/blog/lahore-winter-air-quality`;
+const heroImage = '/blog/gtttc-winter-indoors.jpg';
+const heroAlt = 'Enjoy table tennis indoors at Garden Town Table Tennis Club, Lahore — stay active this winter despite outdoor smog.';
 
 export const metadata: Metadata = {
   title: 'Lahore Winter Smog & Exercise: Indoor Table Tennis',
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical, type: 'article', images: [{ url: `${SITE_CONFIG.domain}/blog/24-7-table-tennis-lahore-hero.jpg` }] },
+  openGraph: { title, description, url: canonical, type: 'article', images: [{ url: `${SITE_CONFIG.domain}${heroImage}`, width: 1536, height: 1024, alt: heroAlt }] },
+  twitter: { card: 'summary_large_image', title, description, images: [`${SITE_CONFIG.domain}${heroImage}`] },
 };
 
 export default function LahoreWinterAirQuality() {
@@ -19,6 +22,10 @@ export default function LahoreWinterAirQuality() {
     <PageHero title="Lahore’s Winter Smog: Keep Moving, Play Smart" subtitle="When outdoor conditions are uncertain, finding a comfortable indoor way to stay active matters." />
     <section className="section container"><article className="article">
       <p className="post-meta">Wellbeing · Lahore · 11 December 2026</p>
+      <figure style={{ margin: '0 0 2rem' }}>
+        <img className="article-hero" src={heroImage} alt={heroAlt} width="1536" height="1024" style={{ marginBottom: '.6rem' }} />
+        <figcaption className="muted" style={{ fontSize: '.9rem', textAlign: 'center' }}>Enjoy table tennis indoors at Garden Town Table Tennis Club</figcaption>
+      </figure>
       <p className="lead">Lahore has a vibrant outdoor life—walks in the neighbourhood, cricket in the park, cycling, running and friendly games. But winter can bring days when haze and air pollution make outdoor plans less appealing. Cold mornings and evenings can add another challenge: it may be harder to warm up, and some people simply find exercising outdoors in chilly conditions uncomfortable.</p>
       <p>Air quality changes from day to day and even across neighbourhoods. During periods of elevated pollution, outdoor activity may expose people to more polluted air, especially when exercise increases breathing rate. The impact is not the same for everyone: children, older adults, pregnant people and people with asthma, heart or lung conditions may be more vulnerable. Pollution can irritate the eyes, nose and throat, trigger coughing or wheezing, and aggravate existing respiratory or cardiovascular problems.</p>
 
