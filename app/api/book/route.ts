@@ -17,6 +17,60 @@ export async function POST(req:Request){
  let saved:any;
  try{const r=await fetch(url.replace(/\/$/,'')+'/rest/v1/bookings',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({booking_reference:bookingReference,name:data.name,phone:data.phone,date:data.date,time:data.time,table:data.table,players:Number(data.players),status:'pending'})});if(!r.ok){console.error('Supabase insert failed:',await r.text());throw Error('insert failed')}saved=(await r.json())[0]}catch{return NextResponse.json({error:'We could not save your booking right now. Please contact us on WhatsApp.'},{status:502})}
  let emailSent=false;const host=process.env.SMTP_HOST,user=process.env.SMTP_USER,password=process.env.SMTP_PASSWORD,port=Number(process.env.SMTP_PORT||465),recipient=process.env.RFQ_TO_EMAIL||process.env.MAIL_TO||'info@gardentowntabletennis.com';
- if(host&&user&&password&&[465,587].includes(port)){try{const transporter=nodemailer.createTransport({host,port,secure:port===465,auth:{user,pass:password}});await transporter.sendMail({from:process.env.SMTP_FROM_EMAIL||process.env.MAIL_FROM||user,to:recipient,subject:'Booking request '+bookingReference,text:['New website booking request (not yet confirmed).','', 'Booking reference: '+bookingReference,'Status: Pending','','Name: '+data.name,'Phone: '+data.phone,'Date: '+data.date,'Time: '+data.time,'Table: '+data.table,'Players: '+data.players].join('\n')});emailSent=true}catch(error){console.error('SMTP booking email failed:',error)}}
+ if(host&&user&&password&&[465,587].includes(port)){try{const transporter=nodemailer.createTransport({host,port,secure:port===465,auth:{user,pass:password}});await transporter.sendMail(buildEmail(data,bookingReference,process.env.SMTP_FROM_EMAIL||process.env.MAIL_FROM||user,recipient));emailSent=true}catch(error){console.error('SMTP booking email failed:',error)}}
  return NextResponse.json({ok:true,bookingReference,status:saved?.status||'pending',emailSent});
+}
+
+type BookingData={name:string;phone:string;date:string;time:string;table:string;players:string};
+
+function buildEmail(data:BookingData,ref:string,fromAddress:string,to:string){
+  const e=escapeHtml;
+  const when=formatWhen(data.date,data.time);
+  const rate=estimateRate(data.table,data.time);
+  const cleanPhone=data.phone.replace(/[\s().-]/g,'');
+  const digits=cleanPhone.replace(/^\+/,'');
+  const waNumber=digits.startsWith('92')?digits:'92'+digits.replace(/^0/,'');
+  const waText=`Hi ${data.name}, this is Garden Town Table Tennis Club about your booking ${ref} (${when.text}, ${data.table}). `;
+  const waLink=`https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+  const rows:[string,string][]=[
+    ['Booking ref',ref],['Status','Pending'],['Name',data.name],['Phone',data.phone],
+    ['Date',when.date],['Time',when.time],['Table',data.table],['Players',data.players],['Rate',rate],
+    ['Received',new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',dateStyle:'medium',timeStyle:'short'})+' (PKT)'],
+  ];
+  const text=[`NEW BOOKING REQUEST ${ref}`,'',...rows.map(([k,v])=>`${k}: ${v}`),'',`Reply to customer on WhatsApp: ${waLink}`,'Confirm the slot after the customer sends the JazzCash payment screenshot.'].join('\n');
+  const html=`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#10203f">
+<div style="background:#040c26;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0">
+<div style="font-size:12px;letter-spacing:.12em;color:#7cc8ff;text-transform:uppercase">Garden Town Table Tennis Club</div>
+<div style="font-size:20px;font-weight:700;margin-top:4px">New booking request</div>
+<div style="margin-top:6px;font-size:14px">Ref <strong>${e(ref)}</strong> &middot; <span style="background:#f5b301;color:#222;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700">PENDING</span></div></div>
+<table style="width:100%;border-collapse:collapse;border:1px solid #d9e2f1;border-top:0">
+${rows.map(([k,v])=>`<tr><td style="padding:10px 14px;background:#f4f7fc;border-bottom:1px solid #e3eaf6;width:130px;font-weight:700;font-size:13px">${e(k)}</td><td style="padding:10px 14px;border-bottom:1px solid #e3eaf6;font-size:14px">${e(v)}</td></tr>`).join('')}
+</table>
+<div style="padding:18px 0">
+<a href="${e(waLink)}" style="background:#25D366;color:#06210f;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;display:inline-block;margin-right:8px">Reply on WhatsApp</a>
+<a href="tel:${e(cleanPhone)}" style="background:#1f9bf2;color:#04121f;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;display:inline-block">Call customer</a></div>
+<p style="font-size:12px;color:#5b6b8c">Confirm the slot after the customer sends the JazzCash payment screenshot. Rates shown are estimates based on the standard price list.</p></div>`;
+  return {from:`"GTTTC Bookings" <${fromAddress}>`,to,subject:`Booking ${ref}: ${data.name} · ${when.short} · ${data.table}`,text,html};
+}
+
+function escapeHtml(v:string){return v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function hourLabel(h:number){return `${h%12===0?12:h%12}:00 ${h%24<12?'AM':'PM'}`}
+
+function formatWhen(date:string,time:string){
+  const dt=new Date(`${date}T00:00:00`);const valid=!isNaN(dt.getTime());
+  const day=valid?dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):date;
+  const short=valid?dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):date;
+  const h=parseInt(time.split(':')[0],10);
+  const t=isNaN(h)?time:`${hourLabel(h)} to ${hourLabel(h+1)}`;
+  return {date:day,time:t,short:`${short} ${isNaN(h)?time:hourLabel(h).replace(':00','').replace(' ','')}`,text:`${day}, ${t}`};
+}
+
+function estimateRate(table:string,time:string){
+  const h=parseInt(time.split(':')[0],10);const off=!isNaN(h)&&h<18;
+  const a=off?960:1200,b=off?800:1000,label=off?'off-peak, 20% off':'peak';
+  const f=(n:number)=>n.toLocaleString('en-US');
+  if(table==='Table A')return `PKR ${f(a)}/hr (${label})`;
+  if(table==='Table B')return `PKR ${f(b)}/hr (${label})`;
+  return `Table A PKR ${f(a)}/hr · Table B PKR ${f(b)}/hr (${label})`;
 }
