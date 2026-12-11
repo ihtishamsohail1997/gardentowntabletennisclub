@@ -23,10 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <div className="header-top container">
         <Link href="/" className="brand" aria-label="Garden Town Table Tennis Club home"><img src="/logo-192.png" alt="Garden Town Table Tennis Club logo" width="58" height="58"/><span className="brand-text"><b>GTTTC</b><small>Garden Town Table Tennis Club</small></span></Link>
         <div className="header-contact" aria-label="Contact and social links">
-          <a href={`tel:${SITE_CONFIG.whatsapp.replace(/\s/g, '')}`} aria-label="Call GTTTC"><span aria-hidden="true">☎</span><span>Call <b>{SITE_CONFIG.whatsapp}</b></span></a>
-          <a href={`mailto:${SITE_CONFIG.email}`} aria-label="Email GTTTC"><span aria-hidden="true">✉</span><span>Email <b>{SITE_CONFIG.email}</b></span></a>
-          <a href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>
-          <a href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook ↗</a>
+          <a href={`tel:${SITE_CONFIG.whatsapp.replace(/\s/g, '')}`} aria-label={`Call ${SITE_CONFIG.whatsapp}`} title={`Call ${SITE_CONFIG.whatsapp}`}><span aria-hidden="true">☎</span><b>{SITE_CONFIG.whatsapp}</b></a>
+          <a href={`mailto:${SITE_CONFIG.email}`} aria-label={`Email ${SITE_CONFIG.email}`} title={SITE_CONFIG.email}><span aria-hidden="true">✉</span><b>{SITE_CONFIG.email}</b></a>
+          <a className="social-icon" href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a className="social-icon" href={SITE_CONFIG.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8z"/></svg></a>
         </div>
       </div>
       <div className="menu-ribbon">
