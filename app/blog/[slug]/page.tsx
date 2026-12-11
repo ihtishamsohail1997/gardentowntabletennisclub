@@ -135,7 +135,7 @@ export default function Post({ params }: { params: { slug: string } }) {
             <li>Choose your date, time and table (A or B).</li>
             <li>Send us a request by <a href={WA_BOOK} target="_blank" rel="noopener">WhatsApp</a> or use the <Link href="/booking">online booking form</Link>.</li>
             <li>We will contact you on WhatsApp to confirm availability.</li>
-            <li>Pay via JazzCash (03364208861, account title: Garden Town Table Tennis Club) and share the screenshot on WhatsApp to confirm your slot.</li>
+            <li>Pay via JazzCash ({SITE_CONFIG.jazzcash}, account title: {SITE_CONFIG.jazzcashTitle}) and share the screenshot on WhatsApp to confirm your slot.</li>
           </ol>
 
           <h2>Frequently asked questions</h2>

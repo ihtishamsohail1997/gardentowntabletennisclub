@@ -29,7 +29,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
     title: 'Booking and payment',
     items: [
       ['How do I book a table?', 'Message us on WhatsApp or fill in the online booking request form with your name, phone number, date, time, table preference and number of players. We will contact you on WhatsApp to confirm.'],
-      ['How do I pay?', 'Pay via JazzCash to 03364208861 (account title: Garden Town Table Tennis Club) and share the payment screenshot with us on WhatsApp to confirm your booking.'],
+      ['How do I pay?', `Pay via JazzCash to ${SITE_CONFIG.jazzcash} (account title: ${SITE_CONFIG.jazzcashTitle}) and share the payment screenshot with us on WhatsApp to confirm your booking.`],
       ['Can I cancel or change my booking?', 'Please cancel at least 2 hours in advance. No-shows may forfeit future booking privileges. Message us on WhatsApp to change or cancel.'],
     ],
   },
