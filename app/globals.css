@@ -26,3 +26,10 @@ footer{border-top:1px solid #203456;padding:3rem 0;color:var(--muted);background
 .menu-ribbon .nav-cta{padding:.7rem 1.15rem;flex-shrink:0}
 @media(max-width:1000px){.header-top{gap:1rem}.header-contact{gap:.8rem;font-size:.78rem}.brand-text small{display:block}.menu-ribbon-inner{width:100%;padding-left:1rem;padding-right:1rem}.menu-ribbon .navlinks{overflow-x:auto;scrollbar-width:thin;padding:.5rem 0;gap:1rem}}
 @media(max-width:760px){.header-top{min-height:auto;align-items:flex-start;flex-direction:column;padding-top:.8rem;padding-bottom:.8rem}.header-contact{width:100%;justify-content:flex-start;gap:.65rem 1rem;font-size:.76rem}.header-contact a:nth-child(2){max-width:100%;overflow-wrap:anywhere}.menu-ribbon-inner{min-height:58px;gap:.8rem}.menu-ribbon .navlinks{display:flex;flex:1;min-width:0;font-size:.82rem}.menu-ribbon .nav-cta{font-size:.78rem;padding:.6rem .85rem}}
+
+/* Compact contacts with clickable social icon buttons */
+.header-contact{gap:clamp(.7rem,1.5vw,1.35rem)}
+.header-contact .social-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #29466f;border-radius:50%;color:#d5e0f2;transition:background .18s,color .18s,border-color .18s}
+.header-contact .social-icon:hover{background:#10265a;color:#8ccfff;border-color:#1f9bf2}
+.header-contact .social-icon svg{display:block}
+@media(max-width:760px){.header-contact{align-items:center}.header-contact .social-icon{width:34px;height:34px}}
