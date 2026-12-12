@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   icons: { icon: '/icon.png', apple: '/apple-icon.png' },
   openGraph: { images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Garden Town Table Tennis Club' }], title: 'Garden Town Table Tennis Club', description: 'Lahore’s premier 24/7 indoor table tennis facility.', url: SITE_CONFIG.domain, siteName: 'GTTTC', type: 'website' },
 };
-const links = [['Home','/'],['Book a Table','/booking'],['Facilities','/facilities'],['Coaching','/coaching'],['Memberships','/memberships'],['Policies','/policies'],['Blog','/blog'],['Contact','/contact']];
+const links = [['Home','/'],['About Us','/about'],['Book a Table','/booking'],['Facilities','/facilities'],['Coaching','/coaching'],['Memberships','/memberships'],['Policies','/policies'],['Blog','/blog'],['Contact','/contact']];
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const schema = {'@context':'https://schema.org','@type':['LocalBusiness','SportsActivityLocation'],name:SITE_CONFIG.name,image:SITE_CONFIG.domain+'/gtttc-logo.png',logo:SITE_CONFIG.domain+'/gtttc-logo.png',url:SITE_CONFIG.domain,telephone:SITE_CONFIG.whatsapp,email:SITE_CONFIG.email,address:{'@type':'PostalAddress',streetAddress:'39 New, Usman Block, Garden Town',addressLocality:'Lahore',addressCountry:'PK'},openingHours:'Mo-Su 00:00-23:59',priceRange:'PKR 1,000 - PKR 1,200'};
   return <html lang="en"><body>
