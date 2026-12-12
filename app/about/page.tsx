@@ -3,7 +3,7 @@ import { PageHero, Section } from '@/components/section';
 
 export const metadata = {
   title: 'About Us',
-  description: 'Discover the people, passion and community behind Garden Town Table Tennis Club in Lahore, and meet its founder, Adil.',
+  description: 'Discover the people, passion and community behind Garden Town Table Tennis Club in Lahore, and meet its founder, Adil Bin Nasir.',
 };
 
 export default function AboutPage() {
@@ -34,11 +34,11 @@ export default function AboutPage() {
     <Section title="The Story Behind the Club" eyebrow="A founder's passion">
       <div className="grid grid-2 items-center">
         <div className="card">
-          <img src="/adil-ahmad.jpg" alt="Adil Ahmad, CEO and founder of Garden Town Table Tennis Club" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
+          <img src="/adil-ahmad.jpg" alt="Adil Bin Nasir, CEO and founder of Garden Town Table Tennis Club" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
         </div>
         <div>
           <p className="eyebrow">Meet our CEO</p>
-          <h2 className="text-3xl font-black">Adil Ahmad</h2>
+          <h2 className="text-3xl font-black">Adil Bin Nasir</h2>
           <p className="muted">Business graduate · HR &amp; Recruitment professional · Table tennis enthusiast</p>
           <p className="muted">Adil's professional career has been in human resources and recruitment, where he has spent around five years working with people and building his career. Away from work, sport—especially table tennis—has always been a passion.</p>
           <p className="muted">After playing himself, welcoming friends over for games and organizing table tennis tournaments, he began imagining a dedicated indoor place in Lahore where people could enjoy the sport on quality tables, whatever their level.</p>
