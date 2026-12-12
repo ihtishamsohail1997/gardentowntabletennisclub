@@ -3,7 +3,7 @@ import { PageHero, Section } from '@/components/section';
 
 export const metadata = {
   title: 'About Us',
-  description: 'Discover the people, passion and community behind Garden Town Table Tennis Club in Lahore, and meet its founder, Aadil.',
+  description: 'Discover the people, passion and community behind Garden Town Table Tennis Club in Lahore, and meet its founder, Adil.',
 };
 
 export default function AboutPage() {
@@ -18,8 +18,7 @@ export default function AboutPage() {
           <p className="muted">With quality tables, a dedicated indoor setting and a friendly atmosphere, we want to make it easier for Lahore's table tennis community to come together and enjoy the game.</p>
         </div>
         <div className="card">
-          <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1200&q=85" alt="Placeholder image representing an indoor sports and club environment" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
-          <p className="muted text-sm mt-3">Club photography placeholder — to be replaced with a genuine GTTTC photo.</p>
+          <img src="https://images.unsplash.com/photo-1708268418738-4863baa9cf72?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="Table tennis table with paddle and ball" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
         </div>
       </div>
     </Section>
@@ -35,16 +34,15 @@ export default function AboutPage() {
     <Section title="The Story Behind the Club" eyebrow="A founder's passion">
       <div className="grid grid-2 items-center">
         <div className="card">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Generic portrait placeholder for CEO Aadil" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
-          <p className="muted text-sm mt-3">Portrait placeholder for Aadil. Replace with his approved photograph.</p>
+          <img src="/adil-ahmad.jpg" alt="Adil Ahmad, CEO and founder of Garden Town Table Tennis Club" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
         </div>
         <div>
           <p className="eyebrow">Meet our CEO</p>
-          <h2 className="text-3xl font-black">Aadil</h2>
+          <h2 className="text-3xl font-black">Adil Ahmad</h2>
           <p className="muted">Business graduate · HR &amp; Recruitment professional · Table tennis enthusiast</p>
-          <p className="muted">Aadil's professional career has been in human resources and recruitment, where he has spent around five years working with people and building his career. Away from work, sport—especially table tennis—has always been a passion.</p>
+          <p className="muted">Adil's professional career has been in human resources and recruitment, where he has spent around five years working with people and building his career. Away from work, sport—especially table tennis—has always been a passion.</p>
           <p className="muted">After playing himself, welcoming friends over for games and organizing table tennis tournaments, he began imagining a dedicated indoor place in Lahore where people could enjoy the sport on quality tables, whatever their level.</p>
-          <p className="muted">That idea became Garden Town Table Tennis Club: a friendly space open to beginners, hobby players and experienced competitors alike. For Aadil, the club is a passion project—a way to share the game he loves and help more people find their own place in it.</p>
+          <p className="muted">That idea became Garden Town Table Tennis Club: a friendly space open to beginners, hobby players and experienced competitors alike. For Adil, the club is a passion project—a way to share the game he loves and help more people find their own place in it.</p>
         </div>
       </div>
     </Section>
