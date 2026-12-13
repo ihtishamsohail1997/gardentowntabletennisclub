@@ -34,7 +34,7 @@ export default function AboutPage() {
     <Section title="The Story Behind the Club" eyebrow="A founder's passion">
       <div className="grid grid-2 items-center">
         <div className="card">
-          <img src="/adil-ahmad.jpg" alt="Adil Bin Nasir, CEO and founder of Garden Town Table Tennis Club" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
+          <img src="/adil-bin-nasir-ceo.jpg" alt="Adil Bin Nasir, CEO and founder of Garden Town Table Tennis Club" style={{width:'100%',height:'auto',borderRadius:'1rem'}} />
         </div>
         <div>
           <p className="eyebrow">Meet our CEO</p>
