@@ -68,7 +68,7 @@ function formatWhen(date:string,time:string){
 
 function estimateRate(table:string,time:string){
   const h=parseInt(time.split(':')[0],10);const off=!isNaN(h)&&h<18;
-  const a=off?960:1200,b=off?800:1000,label=off?'off-peak, 20% off':'peak';
+  const a=off?1200:1500,b=off?800:1000,label=off?'off-peak, 20% off':'peak';
   const f=(n:number)=>n.toLocaleString('en-US');
   if(table==='Table A')return `PKR ${f(a)}/hr (${label})`;
   if(table==='Table B')return `PKR ${f(b)}/hr (${label})`;

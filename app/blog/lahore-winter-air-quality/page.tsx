@@ -52,7 +52,7 @@ export default function LahoreWinterAirQuality() {
       <div className="callout"><h3>Plan an indoor game</h3><ul>
         <li><strong>Location:</strong> 39 New, Usman Block, Garden Town, Lahore, next to Rose Palace Hotel</li>
         <li><strong>Hours:</strong> Open 24/7 (booking availability should be confirmed)</li>
-        <li><strong>Table rates:</strong> Table A PKR 1,200/hour; Table B PKR 1,000/hour. Off-peak discount may apply—confirm current prices.</li>
+        <li><strong>Table rates:</strong> Table A PKR 1,500/hour; Table B PKR 1,000/hour. Off-peak discount may apply—confirm current prices.</li>
       </ul></div>
       <p>We are not a medical facility, and indoor recreation does not replace public-health guidance. Our simple message is: check conditions, listen to your body, and choose an activity setting that makes sense for the day.</p>
       <div className="cta"><p className="eyebrow">A better winter plan</p><h2>Make your next match an indoor one</h2><p>Gather your friends, family or teammates for table tennis in Garden Town.</p><div className="cta-btns"><a className="btn" href={SITE_CONFIG.whatsappLink + '?text=' + encodeURIComponent('Hi GTTTC, I would like to check availability and rates for an indoor table tennis session.')} target="_blank" rel="noopener">Check availability on WhatsApp ↗</a><Link className="btn btn-outline" href="/booking">Online booking</Link></div></div>

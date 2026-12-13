@@ -19,8 +19,8 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
     title: 'Tables and pricing',
     items: [
       ['What tables do you have?', 'Table A is a Tibhar 25mm table (ITTF approved) and Table B is a Double Circle DC-203 (18mm).'],
-      ['How much does it cost per hour?', 'Table A is PKR 1,200 per hour and Table B is PKR 1,000 per hour. Please confirm current pricing when you book.'],
-      ['What is the off-peak discount?', 'Book between 12 AM and 6 PM and get 20% off, which makes Table A PKR 960 per hour and Table B PKR 800 per hour. Peak hours are 6 PM to 12 AM.'],
+      ['How much does it cost per hour?', 'Table A is PKR 1,500 per hour and Table B is PKR 1,000 per hour. Please confirm current pricing when you book.'],
+      ['What is the off-peak discount?', 'Book between 12 AM and 6 PM and get 20% off, which makes Table A PKR 1,200 per hour and Table B PKR 800 per hour. Peak hours are 6 PM to 12 AM.'],
       ['Which table should I choose?', 'Choose Table A for serious practice, match play and tournament preparation. Table B is a great, budget-friendly choice for beginners and relaxed games with friends.'],
       ['How many people can play at once?', 'You can book a table for 1 to 4 players, for example singles or doubles.'],
     ],

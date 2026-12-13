@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 const links = [['Home','/'],['About Us','/about'],['Book a Table','/booking'],['Facilities','/facilities'],['Coaching','/coaching'],['Memberships','/memberships'],['Policies','/policies'],['Blog','/blog'],['Contact','/contact']];
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const schema = {'@context':'https://schema.org','@type':['LocalBusiness','SportsActivityLocation'],name:SITE_CONFIG.name,image:SITE_CONFIG.domain+'/gtttc-logo.png',logo:SITE_CONFIG.domain+'/gtttc-logo.png',url:SITE_CONFIG.domain,telephone:SITE_CONFIG.whatsapp,email:SITE_CONFIG.email,address:{'@type':'PostalAddress',streetAddress:'39 New, Usman Block, Garden Town',addressLocality:'Lahore',addressCountry:'PK'},openingHours:'Mo-Su 00:00-23:59',priceRange:'PKR 1,000 - PKR 1,200'};
+  const schema = {'@context':'https://schema.org','@type':['LocalBusiness','SportsActivityLocation'],name:SITE_CONFIG.name,image:SITE_CONFIG.domain+'/gtttc-logo.png',logo:SITE_CONFIG.domain+'/gtttc-logo.png',url:SITE_CONFIG.domain,telephone:SITE_CONFIG.whatsapp,email:SITE_CONFIG.email,address:{'@type':'PostalAddress',streetAddress:'39 New, Usman Block, Garden Town',addressLocality:'Lahore',addressCountry:'PK'},openingHours:'Mo-Su 00:00-23:59',priceRange:'PKR 1,000 - PKR 1,500'};
   return <html lang="en"><body>
     {/* Google Tag Manager */}
     <Script id="gtm-loader" strategy="afterInteractive" src="https://www.googletagmanager.com/gtm.js?id=GTM-T7DK4MNC" />
