@@ -7,6 +7,7 @@ create table if not exists public.bookings (
   date date not null,
   time text not null,
   "table" text not null check ("table" in ('Any','Table A','Table B')),
+  hours integer not null default 1 check (hours between 1 and 12),
   players integer not null check (players between 1 and 4),
   status text not null default 'pending' check (status in ('pending','confirmed','paid','cancelled')),
   created_at timestamptz not null default now(),
@@ -16,3 +17,6 @@ create index if not exists bookings_date_idx on public.bookings(date);
 create index if not exists bookings_status_idx on public.bookings(status);
 alter table public.bookings enable row level security;
 -- No anon/authenticated policies. Access only from server routes with service-role key.
+
+-- For databases created before the hours column existed:
+alter table public.bookings add column if not exists hours integer not null default 1 check (hours between 1 and 12);

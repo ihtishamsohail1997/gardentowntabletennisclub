@@ -16,7 +16,7 @@ const FAQ = [
   ['Where is the club located?', 'We are at 39 New, Usman Block, Garden Town, Lahore, next to Rose Palace Hotel.'],
   ['How much does it cost to play?', 'Table A (Tibhar 25mm, ITTF approved) is PKR 1,500 per hour and Table B (Double Circle DC-203, 18mm) is PKR 1,000 per hour. Off-peak hours from 12 AM to 6 PM get 20% off. Please confirm current pricing when you book.'],
   ['Can beginners play at the club?', 'Absolutely. Many players start with casual games on Table B and move to Table A as they improve. Coaching is also available with Zain Pervaiz.'],
-  ['How do I pay for a booking?', 'Send your booking request by WhatsApp or the online form. To confirm your slot, pay via JazzCash and share the screenshot with us on WhatsApp.'],
+  ['How do I pay for a booking?', 'Send your booking request by WhatsApp or the online form. To confirm your slot, pay via JazzCash or NayaPay and share the screenshot with us on WhatsApp.'],
   ['Do you sell equipment?', 'Yes. Our pro shop has balls, paddles and rubber sheets. Message us on WhatsApp to ask about availability.'],
 ];
 
@@ -135,7 +135,7 @@ export default function Post({ params }: { params: { slug: string } }) {
             <li>Choose your date, time and table (A or B).</li>
             <li>Send us a request by <a href={WA_BOOK} target="_blank" rel="noopener">WhatsApp</a> or use the <Link href="/booking">online booking form</Link>.</li>
             <li>We will contact you on WhatsApp to confirm availability.</li>
-            <li>Pay via JazzCash ({SITE_CONFIG.jazzcash}, account title: {SITE_CONFIG.jazzcashTitle}) and share the screenshot on WhatsApp to confirm your slot.</li>
+            <li>Pay via JazzCash ({SITE_CONFIG.jazzcash}, account title: {SITE_CONFIG.jazzcashTitle}) or NayaPay ({SITE_CONFIG.nayapay}, account title: {SITE_CONFIG.nayapayTitle}) and share the screenshot on WhatsApp to confirm your slot.</li>
           </ol>
 
           <h2>Frequently asked questions</h2>
