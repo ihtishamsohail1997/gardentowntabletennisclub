@@ -70,10 +70,10 @@ function formatWhen(date:string,time:string,hours=1){
 function estimateRate(table:string,time:string,hours=1){
   const h=parseInt(time.split(':')[0],10);
   const f=(n:number)=>n.toLocaleString('en-US');
-  // Each booked hour is priced on its own: hours starting 3 AM to 2 PM are off-peak (20% off); hours starting 3 PM to 2 AM are peak.
+  // Each booked hour is priced on its own: hours starting 3 AM to 2 PM are off-peak (10% off); hours starting 3 PM to 2 AM are peak.
   const total=(peak:number,off:number)=>{let t=0,offHours=0;for(let i=0;i<hours;i++){const hh=(h+i)%24;const isOff=!isNaN(h)&&hh>=3&&hh<15;if(isOff)offHours++;t+=isOff?off:peak}return {t,offHours}};
-  const A=total(1500,1200),B=total(1000,800);
-  const note=isNaN(h)?'standard rate':A.offHours===hours?'off-peak, 20% off':A.offHours===0?'peak':'mixed peak and off-peak';
+  const A=total(1500,1350),B=total(1000,900);
+  const note=isNaN(h)?'standard rate':A.offHours===hours?'off-peak, 10% off':A.offHours===0?'peak':'mixed peak and off-peak';
   if(table==='Table A')return `PKR ${f(A.t)} total for ${hours} hr (${note})`;
   if(table==='Table B')return `PKR ${f(B.t)} total for ${hours} hr (${note})`;
   return `Table A PKR ${f(A.t)} · Table B PKR ${f(B.t)} total for ${hours} hr (${note})`;

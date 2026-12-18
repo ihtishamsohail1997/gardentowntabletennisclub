@@ -14,7 +14,7 @@ const WA_BOOK = SITE_CONFIG.whatsappLink + '?text=' + encodeURIComponent("Hi GTT
 const FAQ = [
   ['Is Garden Town Table Tennis Club really open 24 hours?', 'Yes. The club is open 24 hours a day, 7 days a week, so you can book an early-morning, afternoon or late-night session. Contact us on WhatsApp to confirm your slot.'],
   ['Where is the club located?', 'We are at 39 New, Usman Block, Garden Town, Lahore, next to Rose Palace Hotel.'],
-  ['How much does it cost to play?', 'Table A (Tibhar 25mm, ITTF approved) is PKR 1,500 per hour and Table B (Double Circle DC-203, 18mm) is PKR 1,000 per hour. Off-peak hours from 3 AM to 3 PM get 20% off. Please confirm current pricing when you book.'],
+  ['How much does it cost to play?', 'Table A (Tibhar 25mm, ITTF approved) is PKR 1,500 per hour and Table B (Double Circle DC-203, 18mm) is PKR 1,000 per hour. Off-peak hours from 3 AM to 3 PM get 10% off. Please confirm current pricing when you book.'],
   ['Can beginners play at the club?', 'Absolutely. Many players start with casual games on Table B and move to Table A as they improve. Coaching is also available with Zain Pervaiz.'],
   ['How do I pay for a booking?', 'Send your booking request by WhatsApp or the online form. To confirm your slot, pay via JazzCash or NayaPay and share the screenshot with us on WhatsApp.'],
   ['Do you sell equipment?', 'Yes. Our pro shop has balls, paddles and rubber sheets. Message us on WhatsApp to ask about availability.'],
@@ -65,7 +65,7 @@ export default function Post({ params }: { params: { slug: string } }) {
               <li><strong>Where:</strong> 39 New, Usman Block, Garden Town, Lahore (next to Rose Palace Hotel)</li>
               <li><strong>Hours:</strong> Open 24 hours, 7 days a week</li>
               <li><strong>Tables:</strong> Table A, Tibhar 25mm (ITTF approved) · Table B, Double Circle DC-203 (18mm)</li>
-              <li><strong>Rates:</strong> PKR 1,500/hr (A) · PKR 1,000/hr (B) · 20% off from 3 AM to 3 PM</li>
+              <li><strong>Rates:</strong> PKR 1,500/hr (A) · PKR 1,000/hr (B) · 10% off from 3 AM to 3 PM</li>
               <li><strong>Extras:</strong> Tea and refreshments, pro shop, coaching by Zain Pervaiz</li>
             </ul>
           </div>
@@ -88,14 +88,14 @@ export default function Post({ params }: { params: { slug: string } }) {
                 <tr><td>Thickness</td><td>25mm</td><td>18mm</td></tr>
                 <tr><td>Level</td><td>ITTF approved, tournament-grade</td><td>Training and casual play</td></tr>
                 <tr><td>Standard rate</td><td>PKR 1,500 / hour</td><td>PKR 1,000 / hour</td></tr>
-                <tr><td>Off-peak (3 AM to 3 PM)</td><td>PKR 1,200 / hour</td><td>PKR 800 / hour</td></tr>
+                <tr><td>Off-peak (3 AM to 3 PM)</td><td>PKR 1,350 / hour</td><td>PKR 900 / hour</td></tr>
               </tbody>
             </table>
           </div>
           <p>An ITTF-approved table gives a true, consistent bounce, which matters if you are practising serves, spin and fast rallies or preparing for a tournament. Table B is a reliable, budget-friendly choice for relaxed games with friends and for beginners finding their feet.</p>
 
-          <h2>Save 20% with off-peak hours</h2>
-          <p>Peak hours at the club run from <strong>3 PM to 3 AM</strong>. Book between <strong>3 AM and 3 PM</strong> and you get <strong>20% off</strong>. That brings Table A down to PKR 1,200 per hour and Table B to PKR 800 per hour. If your schedule is flexible, daytime and early-morning sessions are the best value. Please confirm the current pricing and availability when you book.</p>
+          <h2>Save 10% with off-peak hours</h2>
+          <p>Peak hours at the club run from <strong>3 PM to 3 AM</strong>. Book between <strong>3 AM and 3 PM</strong> and you get <strong>10% off</strong>. That brings Table A down to PKR 1,350 per hour and Table B to PKR 900 per hour. If your schedule is flexible, daytime and early-morning sessions are the best value. Please confirm the current pricing and availability when you book.</p>
 
           <h2>Table tennis basics: what to know before you play</h2>
           <p>Table tennis (also called ping pong) is one of the easiest racket sports to start and one of the hardest to master. These are the essentials:</p>
