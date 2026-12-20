@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
-const articles = [
+const articles: { href: string; image: string; alt: string; fit?: 'contain'; eyebrow: string; title: string; description: string; label: string }[] = [
+  { href: '/blog/table-tennis-tables-lahore', image: '/blog/table-tennis-tables-lahore-banner.jpg', alt: 'Table tennis tables explained – specifications, types and brands at Garden Town Table Tennis Club, Lahore.', fit: 'contain', eyebrow: 'Equipment guide · Lahore', title: 'Table Tennis Tables Explained: Specs, Types & Brands in Lahore', description: 'Learn standard table dimensions, playing-surface thickness, indoor and outdoor table types and leading brands, plus the TIBHAR and Double Circle tables at GTTTC.', label: 'Read the equipment guide' },
   { href: '/blog/lahore-winter-air-quality', image: '/blog/gtttc-winter-indoors.jpg', alt: 'Indoor table tennis at Garden Town Table Tennis Club during Lahore winter.', eyebrow: 'Wellbeing · Lahore', title: 'Lahore’s Winter Smog: Keep Moving, Play Smart and Find Your Indoor Game', description: 'Air quality can be uncertain in winter. Read sensible outdoor precautions and discover an indoor way to stay active with friends and family.', label: 'Read the winter guide' },
   { href: '/blog/24-7-table-tennis-garden-town-lahore', image: '/blog/24-7-table-tennis-lahore-hero.jpg', alt: 'Indoor table tennis at Garden Town Table Tennis Club, Lahore.', eyebrow: 'Club guide · Open 24/7', title: 'Looking for 24/7 Table Tennis in Lahore?', description: 'Explore our tables, rates, off-peak discount, beginner tips and how to book your next game.', label: 'Explore the club guide' },
 ];
@@ -24,7 +25,7 @@ export function BlogSlideshow() {
     <div className="card" style={{padding:0,overflow:'hidden'}}>
       <div className="grid grid-2" style={{gap:0,alignItems:'stretch'}}>
         <Link href={article.href} aria-label={article.title} style={{display:'block',minHeight:240}}>
-          <img src={article.image} alt={article.alt} width="1200" height="630" loading="lazy" style={{width:'100%',height:'100%',minHeight:240,maxHeight:420,objectFit:'cover',display:'block'}} />
+          <img src={article.image} alt={article.alt} width="1200" height="630" loading="lazy" style={{width:'100%',height:'100%',minHeight:240,maxHeight:420,objectFit:article.fit||'cover',background:'#040c26',display:'block'}} />
         </Link>
         <div style={{padding:'clamp(1.25rem,4vw,2.5rem)',display:'flex',flexDirection:'column',justifyContent:'center'}}>
           <p className="eyebrow">{article.eyebrow} · Article {active+1} of {articles.length}</p>
