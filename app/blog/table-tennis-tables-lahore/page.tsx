@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/section';
 import { SITE_CONFIG } from '@/lib/constants';
@@ -6,7 +7,10 @@ import { SITE_CONFIG } from '@/lib/constants';
 const title = 'Table Tennis Tables Explained: Specs, Types & Brands in Lahore';
 const description = 'Learn standard table tennis table dimensions, playing-surface thickness, indoor and outdoor table types, and leading brands. Discover TIBHAR and Double Circle tables at GTTTC in Garden Town, Lahore.';
 const canonical = `${SITE_CONFIG.domain}/blog/table-tennis-tables-lahore`;
-const heroImage = '/blog/24-7-table-tennis-lahore-hero.jpg';
+const heroImage = '/blog/table-tennis-tables-lahore-banner.jpg';
+const heroAlt = 'Table tennis tables explained – specifications, types and brands at Garden Town Table Tennis Club, Lahore.';
+const heroWidth = 1672;
+const heroHeight = 941;
 
 export const metadata: Metadata = {
   title,
@@ -27,9 +31,9 @@ export const metadata: Metadata = {
     description,
     url: canonical,
     type: 'article',
-    images: [{ url: `${SITE_CONFIG.domain}${heroImage}`, width: 1200, height: 630, alt: 'Indoor table tennis at Garden Town Table Tennis Club in Lahore' }],
+    images: [{ url: `${SITE_CONFIG.domain}${heroImage}`, width: heroWidth, height: heroHeight, alt: heroAlt }],
   },
-  twitter: { card: 'summary_large_image', title, description, images: [`${SITE_CONFIG.domain}${heroImage}`] },
+  twitter: { card: 'summary_large_image', title, description, images: [{ url: `${SITE_CONFIG.domain}${heroImage}`, alt: heroAlt }] },
 };
 
 export default function TableTennisTablesLahore() {
@@ -55,7 +59,7 @@ export default function TableTennisTablesLahore() {
         <article className="article">
           <p className="post-meta">Equipment guide · Table tennis Lahore · 20 December 2026</p>
           <figure style={{ margin: '0 0 2rem' }}>
-            <img className="article-hero" src={heroImage} alt="Indoor table tennis table at Garden Town Table Tennis Club, Lahore" width="1200" height="630" />
+            <Image className="article-hero" src={heroImage} alt={heroAlt} width={heroWidth} height={heroHeight} priority unoptimized sizes="(max-width: 900px) 100vw, 900px" />
             <figcaption className="muted" style={{ fontSize: '.9rem', textAlign: 'center' }}>A good table is the foundation of a great game at Garden Town Table Tennis Club.</figcaption>
           </figure>
 

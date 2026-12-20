@@ -9,10 +9,10 @@ export const metadata = {
 const posts = [
   {
     href: '/blog/table-tennis-tables-lahore',
-    image: '/blog/24-7-table-tennis-lahore-hero.jpg',
-    alt: 'Indoor table tennis table at Garden Town Table Tennis Club in Lahore',
-    width: 1200,
-    height: 630,
+    image: '/blog/table-tennis-tables-lahore-banner.jpg',
+    alt: 'Table tennis tables explained – specifications, types and brands at Garden Town Table Tennis Club, Lahore.',
+    width: 1672,
+    height: 941,
     eyebrow: 'Equipment guide · Table tennis Lahore',
     title: 'Table Tennis Tables Explained: Specs, Types & Brands',
     description: 'Understand standard table dimensions, tabletop thickness, indoor and outdoor table types, leading brands, and our TIBHAR and Double Circle tables in Garden Town, Lahore.',
