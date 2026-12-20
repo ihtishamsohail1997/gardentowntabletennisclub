@@ -37,3 +37,6 @@ footer{border-top:1px solid #203456;padding:3rem 0;color:var(--muted);background
 .home-banner{background:#040c26;border-bottom:1px solid var(--line)}
 .home-banner-link{display:block;max-width:1600px;margin:0 auto;line-height:0}
 .home-banner-img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+
+/* Small 'Open 24/7' sticker used in header and footer */
+.open-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .65rem;border-radius:999px;border:1px solid #1f9bf2;background:#07183199;color:#e8f3ff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.open-badge i{width:.5rem;height:.5rem;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e99;animation:openpulse 2s infinite}@keyframes openpulse{70%{box-shadow:0 0 0 .4rem #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}@media(prefers-reduced-motion:reduce){.open-badge i{animation:none}}

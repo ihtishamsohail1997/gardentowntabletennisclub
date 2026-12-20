@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <div className="header-top container">
         <Link href="/" className="brand" aria-label="Garden Town Table Tennis Club home"><img src="/logo-192.png" alt="Garden Town Table Tennis Club logo" width="58" height="58"/><span className="brand-text"><b>GTTTC</b><small>Garden Town Table Tennis Club</small></span></Link>
         <div className="header-contact" aria-label="Contact and social links">
+          <span className="open-badge"><i aria-hidden="true"></i>Open 24/7</span>
           <a href={`tel:${SITE_CONFIG.whatsapp.replace(/\s/g, '')}`} aria-label={`Call ${SITE_CONFIG.whatsapp}`} title={`Call ${SITE_CONFIG.whatsapp}`}><span aria-hidden="true">☎</span><b>{SITE_CONFIG.whatsapp}</b></a>
           <a href={`mailto:${SITE_CONFIG.email}`} aria-label={`Email ${SITE_CONFIG.email}`} title={SITE_CONFIG.email}><span aria-hidden="true">✉</span><b>{SITE_CONFIG.email}</b></a>
           <a className="social-icon" href={SITE_CONFIG.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </header>
     {children}
     <footer><div className="container grid grid-3">
-      <div><Link href="/" className="footer-brand"><img src="/gtttc-logo.png" alt="Garden Town Table Tennis Club logo" width="140" height="140"/></Link><p>Lahore’s premier 24/7 indoor table tennis facility located in Garden Town.</p><a href={SITE_CONFIG.socials.instagram}>Instagram</a> · <a href={SITE_CONFIG.socials.facebook}>Facebook</a></div>
+      <div><Link href="/" className="footer-brand"><img src="/gtttc-logo.png" alt="Garden Town Table Tennis Club logo" width="140" height="140"/></Link><p><span className="open-badge"><i aria-hidden="true"></i>Open 24/7</span></p><p>Lahore’s premier 24/7 indoor table tennis facility located in Garden Town.</p><a href={SITE_CONFIG.socials.instagram}>Instagram</a> · <a href={SITE_CONFIG.socials.facebook}>Facebook</a></div>
       <div><h3 className="text-white font-bold">Explore</h3>{links.slice(0,6).map(([n,u])=><p key={u}><Link href={u}>{n}</Link></p>)}<p><Link href="/faq">FAQ</Link></p></div>
       <div><h3 className="text-white font-bold">Contact</h3><p>{SITE_CONFIG.whatsapp}</p><p>{SITE_CONFIG.email}</p><p>{SITE_CONFIG.address}</p></div>
     </div><div className="container mt-8 text-sm footer-bottom">© 2026 Garden Town Table Tennis Club. All rights reserved. · {SITE_CONFIG.parkingDisclaimer}</div></footer>
