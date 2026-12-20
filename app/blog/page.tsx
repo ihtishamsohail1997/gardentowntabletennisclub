@@ -2,11 +2,21 @@ import Link from 'next/link';
 import { PageHero, Section } from '@/components/section';
 
 export const metadata = {
-  title: 'Table Tennis Blog',
-  description: 'News, tips, wellbeing and updates from Garden Town Table Tennis Club in Lahore.',
+  title: 'Table Tennis Blog | Garden Town Lahore',
+  description: 'Table tennis guides, playing tips, equipment explainers and club updates for Lahore. Explore indoor table tennis at Garden Town Table Tennis Club.',
 };
 
 const posts = [
+  {
+    href: '/blog/table-tennis-tables-lahore',
+    image: '/blog/24-7-table-tennis-lahore-hero.jpg',
+    alt: 'Indoor table tennis table at Garden Town Table Tennis Club in Lahore',
+    width: 1200,
+    height: 630,
+    eyebrow: 'Equipment guide · Table tennis Lahore',
+    title: 'Table Tennis Tables Explained: Specs, Types & Brands',
+    description: 'Understand standard table dimensions, tabletop thickness, indoor and outdoor table types, leading brands, and our TIBHAR and Double Circle tables in Garden Town, Lahore.',
+  },
   {
     href: '/blog/lahore-winter-air-quality',
     image: '/blog/gtttc-winter-indoors.jpg',
@@ -30,7 +40,7 @@ const posts = [
 ];
 
 export default function Blog() {
-  return <main><PageHero title="Club Blog" subtitle="Stories, tips and updates for Lahore’s table tennis community." />
+  return <main><PageHero title="Club Blog" subtitle="Stories, equipment guides and playing tips for Lahore’s table tennis community." />
     <Section title="Latest articles"><div className="grid gap-6 md:grid-cols-2">{posts.map(post =>
       <Link key={post.href} href={post.href} className="card block">
         <img src={post.image} alt={post.alt} width={post.width} height={post.height} loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: '1rem', marginBottom: '1rem' }} />
