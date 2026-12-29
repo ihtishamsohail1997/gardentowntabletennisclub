@@ -9,10 +9,10 @@ export const metadata = {
 const posts = [
   {
     href: '/blog/how-to-start-playing-table-tennis',
-    image: '/blog/how-to-start-playing-table-tennis-banner.jpg',
+    image: '/blog/how-to-start-playing-table-tennis-wide-banner.jpg',
     alt: 'How to start playing table tennis – a beginner’s guide from Garden Town Table Tennis Club, Lahore.',
     width: 1672,
-    height: 941,
+    height: 458,
     eyebrow: 'Beginner guide · Table tennis Lahore',
     title: 'How to Start Playing Table Tennis: A Beginner’s Guide',
     description: 'Why table tennis is a fun, healthy sport, the basic rules and scoring, seven tips to improve and a simple first practice session.',
