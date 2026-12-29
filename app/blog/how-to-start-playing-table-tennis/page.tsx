@@ -7,10 +7,10 @@ import { SITE_CONFIG } from '@/lib/constants';
 const title = 'How to Start Playing Table Tennis: A Beginner’s Guide | GTTTC Lahore';
 const description = 'New to table tennis? Learn why it is a fun, healthy sport, the basic rules and scoring, seven beginner tips and a simple first practice session, plus where to learn in Garden Town, Lahore.';
 const canonical = `${SITE_CONFIG.domain}/blog/how-to-start-playing-table-tennis`;
-const heroImage = '/blog/how-to-start-playing-table-tennis-banner.jpg';
+const heroImage = '/blog/how-to-start-playing-table-tennis-wide-banner.jpg';
 const heroAlt = 'How to start playing table tennis – a beginner’s guide from Garden Town Table Tennis Club, Lahore.';
 const heroWidth = 1672;
-const heroHeight = 941;
+const heroHeight = 458;
 
 export const metadata: Metadata = {
   title,

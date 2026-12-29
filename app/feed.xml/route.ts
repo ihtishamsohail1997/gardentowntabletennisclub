@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '@/lib/constants';
 
 const articles = [
-  { slug: 'how-to-start-playing-table-tennis', title: 'How to Start Playing Table Tennis: A Beginner’s Guide', description: 'Why table tennis is a fun, healthy sport, the basic rules and scoring, seven tips to improve and a simple first practice session.', date: 'Wed, 30 Dec 2026 00:00:00 GMT', image: '/blog/how-to-start-playing-table-tennis-banner.jpg' },
+  { slug: 'how-to-start-playing-table-tennis', title: 'How to Start Playing Table Tennis: A Beginner’s Guide', description: 'Why table tennis is a fun, healthy sport, the basic rules and scoring, seven tips to improve and a simple first practice session.', date: 'Wed, 30 Dec 2026 00:00:00 GMT', image: '/blog/how-to-start-playing-table-tennis-wide-banner.jpg' },
   { slug: 'lahore-winter-air-quality', title: 'Lahore’s Winter Smog: Keep Moving, Play Smart and Find Your Indoor Game', description: 'Winter air pollution can make outdoor exercise uncomfortable or risky for some people. Learn practical precautions and discover indoor table tennis at GTTTC.', date: 'Fri, 11 Dec 2026 00:00:00 GMT', image: '/blog/gtttc-winter-indoors.jpg' },
   { slug: '24-7-table-tennis-garden-town-lahore', title: 'Looking for 24/7 Table Tennis in Lahore? Visit Garden Town Table Tennis Club', description: 'Everything about 24/7 table tennis in Garden Town, Lahore: our tables, rates, off-peak discount, beginner tips and how to book.', date: 'Thu, 10 Dec 2026 00:00:00 GMT', image: '/blog/24-7-table-tennis-lahore-hero.jpg' },
 ];
