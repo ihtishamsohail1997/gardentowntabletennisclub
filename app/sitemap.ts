@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/policies',
     '/faq',
     '/blog',
+    '/blog/how-to-start-playing-table-tennis',
     '/blog/table-tennis-tables-lahore',
     '/blog/lahore-winter-air-quality',
     '/blog/24-7-table-tennis-garden-town-lahore',
