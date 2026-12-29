@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-label="Diagram of a standard table tennis table: 2.74 metres long, 1.525 metres wide, 76 centimetres high, with a 15.25 centimetre net">
+<rect width="900" height="460" rx="20" fill="#0a1b40"/>
+<text x="450" y="46" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="#fff">Standard table tennis table</text>
+<rect x="150" y="90" width="600" height="255" rx="6" fill="#0f4aa0" stroke="#f4f7ff" stroke-width="4"/>
+<line x1="150" y1="217" x2="750" y2="217" stroke="#f4f7ff" stroke-width="2" opacity=".6"/>
+<line x1="450" y1="86" x2="450" y2="349" stroke="#fff" stroke-width="5"/>
+<text x="450" y="80" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#7cc8ff">NET · 15.25 cm high</text>
+<line x1="150" y1="380" x2="750" y2="380" stroke="#7cc8ff" stroke-width="2"/><line x1="150" y1="372" x2="150" y2="388" stroke="#7cc8ff" stroke-width="2"/><line x1="750" y1="372" x2="750" y2="388" stroke="#7cc8ff" stroke-width="2"/>
+<text x="450" y="412" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">Length: 2.74 m</text>
+<line x1="790" y1="90" x2="790" y2="345" stroke="#7cc8ff" stroke-width="2"/><line x1="782" y1="90" x2="798" y2="90" stroke="#7cc8ff" stroke-width="2"/><line x1="782" y1="345" x2="798" y2="345" stroke="#7cc8ff" stroke-width="2"/>
+<text x="850" y="212" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#fff" transform="rotate(90 850 212)">Width: 1.525 m</text>
+<text x="450" y="445" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#b9c7df">Playing surface height: 76 cm above the floor</text>
+</svg>
